@@ -1,8 +1,12 @@
 package org.example.BitManipulation;
 
+import java.util.ArrayList;
+import java.util.Collections;
+
 public class BitManipulation {
     public static void main(String[] args) {
-        bitManipulation(70,3);
+ //       bitManipulation(70,3);
+        System.out.println(bitsAtPlaces(8));
     }
     static void bitManipulation(int num, int i) {
         // code here
@@ -19,5 +23,43 @@ public class BitManipulation {
         } else {
             System.out.print(s);
         }
+    }
+    static ArrayList<Integer> bitsAtPlaces(int n){
+        int i=0;
+        ArrayList<Integer> al = new ArrayList<>();
+        if(n<=0){
+            return al;
+        }
+        if (n==1){
+            al.add(1);
+            al.add(1);
+            return al;
+        }
+        if (n==2){
+            al.add(2);
+            al.add(1);
+            return al;
+        }
+        int c=(int)Math.pow(2,i);
+        while(n>c){
+            if ((n&c)==c){
+                al.add(i);
+            }
+            i++;
+            c=(int)Math.pow(2,i);
+        }
+        int k=al.size();
+        if (k==1){
+            al.add(0,1);
+            return al;
+        }
+        int l=al.get(k-1)+1;
+        for (int j=0;j<k;j++){
+            al.add(j,l-al.get(j));
+            al.remove(j+1);
+        }
+        Collections.reverse(al);
+        al.add(0,al.size());
+        return al;
     }
 }
