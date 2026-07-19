@@ -15,11 +15,12 @@ public class QuickSort {
         int s=low;
         int e=high;
         int m=s+(e-s)/2;
+        int pivot=arr[m];
         while(s<=e){
-            while(arr[s]<arr[m]){
+            while(arr[s]<pivot){
                 s++;
             }
-            while(arr[e]>arr[m]){
+            while(arr[e]>pivot){
                 e--;
             }
             if (s<=e){

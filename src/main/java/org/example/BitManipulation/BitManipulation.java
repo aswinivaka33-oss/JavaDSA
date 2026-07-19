@@ -7,6 +7,8 @@ public class BitManipulation {
     public static void main(String[] args) {
  //       bitManipulation(70,3);
         System.out.println(bitsAtPlaces(8));
+    //    bitManipulation(70,3);
+        System.out.println(minBitFlips(10,7));
     }
     static void bitManipulation(int num, int i) {
         // code here
@@ -61,5 +63,19 @@ public class BitManipulation {
         Collections.reverse(al);
         al.add(0,al.size());
         return al;
+    }
+    public static int minBitFlips(int start, int goal) {
+        int j=0;
+        int i=(int)Math.pow(2,j);int count=0;
+        while(start!=goal){
+            if ((goal&i)==i && (start&i)!=i){
+                start+=i;count++;
+            } else if ((goal&i)==0 && (start&i)!=0){
+                start-=i;count++;
+            }
+            j++;
+            i=(int)Math.pow(2,j);
+        }
+        return count;
     }
 }

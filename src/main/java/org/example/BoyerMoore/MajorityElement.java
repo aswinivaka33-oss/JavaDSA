@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 public class MajorityElement {
     public static void main(String[] args) {
-        int[] arr = {1, 2, 2, 1, 2, 3, 4, 5, 1};
+        int[] arr = {2, 2, 2, 2, 2, 3, 4, 5, 1};
         System.out.println(majorityElement(arr));
     }
 
